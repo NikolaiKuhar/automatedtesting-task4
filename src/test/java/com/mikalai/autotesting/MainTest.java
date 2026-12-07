@@ -13,13 +13,14 @@ import java.nio.charset.StandardCharsets;
 
 public class MainTest {
 
+
     @DataProvider(name = "consoleInputData")
     public Object[][] consoleInputData() {
         return new Object[][]{
                 {"3 4 5", "Triangle type: Right-angled"},
                 {"3 3 3", "Triangle type: Acute-angled"},
                 {"2 3 4", "Triangle type: Obtuse-angled"},
-                {"1 2 3", "These sides do not form a triangle."},
+                {"2 3 5", "These sides do not form a triangle."},
                 {"0 3 4", "Invalid input: sides must be positive integers."},
                 {"-1 3 4", "Invalid input: sides must be positive integers."},
                 {"2.5 3 4", "Invalid input: please enter integers only."},

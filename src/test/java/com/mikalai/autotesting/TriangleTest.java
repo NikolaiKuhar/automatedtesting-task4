@@ -1,4 +1,3 @@
-
 package com.mikalai.autotesting;
 
 import org.testng.Assert;
@@ -16,9 +15,8 @@ public class TriangleTest {
                 {4, 5, 6, true},
                 {2, 3, 4, true},
                 {3, 3, 5, true},
+                {3, 3, 4, true},
                 {1, 1, 1, true},
-                {1, 2, 3, false},
-                {1, 2, 4, false},
                 {2, 3, 5, false},
                 {2, 3, 6, false},
                 {0, 3, 4, false},
@@ -49,9 +47,8 @@ public class TriangleTest {
                 {4, 5, 6, TriangleType.ACUTE},
                 {2, 3, 4, TriangleType.OBTUSE},
                 {3, 3, 5, TriangleType.OBTUSE},
+                {3, 3, 4, TriangleType.ACUTE},
                 {1, 1, 1, TriangleType.ACUTE},
-                {1, 2, 3, TriangleType.NOT_A_TRIANGLE},
-                {1, 2, 4, TriangleType.NOT_A_TRIANGLE},
                 {2, 3, 5, TriangleType.NOT_A_TRIANGLE},
                 {2, 3, 6, TriangleType.NOT_A_TRIANGLE},
                 {0, 3, 4, TriangleType.INVALID_INPUT},

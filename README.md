@@ -89,8 +89,8 @@ Execute all automated tests:
 
 | Metric | Result |
 |---|---:|
-| Tests executed | 44 |
-| Passed | 44 |
+| Tests executed | 42 |
+| Passed | 42 |
 | Failed | 0 |
 | Errors | 0 |
 | Skipped | 0 |

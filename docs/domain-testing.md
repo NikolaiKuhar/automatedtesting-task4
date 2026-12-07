@@ -1,4 +1,3 @@
-
 # Task #4 — Domain Testing
 
 ## 1. Task Description
@@ -30,14 +29,13 @@ its type: right-angled, acute-angled or obtuse-angled.
 | ID | a | b | c | isTriangle | Classification | Description |
 |---|---:|---:|---:|---|---|---|
 | TC-01 | 3 | 4 | 5 | true | RIGHT | Right-angled triangle |
-| TC-02 | 5 | 3 | 4 | true | RIGHT | Different side order |
+| TC-02 | 5 | 3 | 4 | true | RIGHT | Verify that classification is independent of side order |
 | TC-03 | 3 | 3 | 3 | true | ACUTE | Equal sides |
 | TC-04 | 4 | 5 | 6 | true | ACUTE | Different sides |
 | TC-05 | 2 | 3 | 4 | true | OBTUSE | Valid boundary value |
-| TC-06 | 3 | 3 | 5 | true | OBTUSE | Two equal sides |
+| TC-06 | 3 | 3 | 5 | true | OBTUSE | Obtuse-angled triangle with two equal sides |
+| TC-28 | 3 | 3 | 4 | true | ACUTE | Acute-angled triangle with two equal sides |
 | TC-07 | 1 | 1 | 1 | true | ACUTE | Minimum positive values |
-| TC-08 | 1 | 2 | 3 | false | NOT_A_TRIANGLE | Equal to the boundary |
-| TC-09 | 1 | 2 | 4 | false | NOT_A_TRIANGLE | Invalid triangle |
 | TC-10 | 2 | 3 | 5 | false | NOT_A_TRIANGLE | Equal to the boundary |
 | TC-11 | 2 | 3 | 6 | false | NOT_A_TRIANGLE | Above the boundary |
 | TC-12 | 0 | 3 | 4 | false | INVALID_INPUT | Zero first side |
@@ -53,7 +51,7 @@ its type: right-angled, acute-angled or obtuse-angled.
 | TC-17 | 3 4 5 | Triangle type: Right-angled |
 | TC-18 | 3 3 3 | Triangle type: Acute-angled |
 | TC-19 | 2 3 4 | Triangle type: Obtuse-angled |
-| TC-20 | 1 2 3 | These sides do not form a triangle. |
+| TC-20 | 2 3 5 | These sides do not form a triangle. |
 | TC-21 | 0 3 4 | Invalid input: sides must be positive integers. |
 | TC-22 | -1 3 4 | Invalid input: sides must be positive integers. |
 | TC-23 | 2.5 3 4 | Invalid input: please enter integers only. |
@@ -80,20 +78,35 @@ Triangle inequality boundary:
 | 2 | 3 | 5 | a + b = c | NOT_A_TRIANGLE |
 | 2 | 3 | 6 | a + b < c | NOT_A_TRIANGLE |
 
-## 5. Test Execution
+## 5. Additional Test Case Justification
+
+TC-02 verifies that triangle classification is independent
+of the order of the input sides.
+
+The same right-angled triangle is tested with the longest
+side entered first instead of last.
+
+TC-06 and TC-28 verify the classification of triangles
+with two equal sides as obtuse-angled and acute-angled.
+
+TC-08 and TC-09 were removed because their conditions
+are already covered by TC-10 and TC-11 as part of
+Boundary Value Analysis.
+
+## 6. Test Execution
 
 The selected values are used in parameterized
 TestNG tests with the @DataProvider annotation.
 
 | Test Method | Number of Executions |
 |---|---:|
-| testIsTriangle | 16 |
-| testClassify | 16 |
+| testIsTriangle | 15 |
+| testClassify | 15 |
 | testRun | 11 |
 | testMain | 1 |
-| Total | 44 |
+| Total | 42 |
 
-All 44 test executions passed successfully.
+All 42 test executions passed successfully.
 
 Failures: 0
 Errors: 0
